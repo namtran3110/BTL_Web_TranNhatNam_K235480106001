@@ -19,8 +19,8 @@
 BTL_Web_TranNhatNam_K235480106001/
 ├── docker-compose.yml       # Khởi chạy 5 dịch vụ Microservices
 ├── .gitignore               # Ẩn file .env và dữ liệu runtime
-├── README.md                # Báo cáo chi tiết Bài tập 1 & Bài tập 2
-├── images/                  # Chứa toàn bộ ảnh chụp màn hình Full-screen
+├── README.md                # Báo cáo chi tiết bài tập
+├── images/                  # Chứa toàn bộ ảnh chụp màn hình 
 ├── nginx/
 │   └── conf.d/
 │       └── default.conf     # Cấu hình Virtual Host (web1, web2) & Reverse Proxy
