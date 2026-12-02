@@ -1,0 +1,8 @@
+# Bảo mật: tuyệt đối không đẩy token & mật khẩu lên GitHub Public
+.env
+
+# Dữ liệu runtime sinh ra tự động của Node-RED / Database
+nodered-data/
+db_data/
+*.log
+.DS_Store

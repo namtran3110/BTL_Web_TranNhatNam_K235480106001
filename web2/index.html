@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web 2 - Ứng dụng API Quỹ lớp K59KMT | Trần Nhất Nam</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f0fdf4;
+      color: #0f172a;
+      line-height: 1.6;
+      padding: 28px 16px 48px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+
+    /* Header định danh sinh viên */
+    .hero {
+      background: linear-gradient(135deg, #064e3b, #059669);
+      color: #fff;
+      padding: 28px 32px;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(6, 78, 59, 0.22);
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 1.85rem; margin-bottom: 6px; }
+    .hero p { opacity: 0.92; font-size: 0.96rem; }
+    .info-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    /* Khối điều khiển gọi API */
+    .card {
+      background: #fff;
+      padding: 22px 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      color: #065f46;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 180px; }
+    .field label { font-size: 0.85rem; font-weight: 600; color: #334155; }
+    .field input, .field select {
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus, .field select:focus { border-color: #059669; }
+    .btn-group { display: flex; gap: 10px; }
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: #059669; color: #fff; }
+    .btn-primary:hover { background: #047857; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-secondary:hover { background: #cbd5e1; }
+
+    /* Thanh trạng thái API */
+    .status-bar {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .status-loading { display: block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .status-success { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .status-error   { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    /* Thẻ thống kê KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: #fff;
+      padding: 18px 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      border-left: 4px solid #059669;
+    }
+    .kpi-card span { display: block; font-size: 0.82rem; color: #64748b; margin-bottom: 4px; }
+    .kpi-card strong { font-size: 1.35rem; color: #0f172a; }
+
+    /* Bảng dữ liệu trực quan */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; color: #334155; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.4px; }
+    tr:hover td { background: #f0fdf4; }
+    .rank-badge {
+      display: inline-block;
+      width: 28px; height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .rank-1 { background: #fef08a; color: #854d0e; }
+    .rank-2 { background: #e2e8f0; color: #334155; }
+    .rank-3 { background: #fed7aa; color: #9a3412; }
+    .money { font-weight: 700; color: #047857; }
+    .bar-bg {
+      width: 100%;
+      min-width: 110px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #059669);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Khung xem nhanh JSON gốc */
+    details { margin-top: 16px; }
+    summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; color: #059669; }
+    pre {
+      margin-top: 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+    }
+    .nav-back {
+      display: inline-block;
+      margin-top: 6px;
+      color: #059669;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .nav-back:hover { text-decoration: underline; }
+    footer { text-align: center; color: #64748b; font-size: 0.88rem; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">WEBSITE 2 • TÍCH HỢP RESTFUL API NODE-RED QUA NGINX REVERSE PROXY</div>
+      <h1>Hệ thống Thống kê Quỹ lớp K59KMT</h1>
+      <p>Giao diện Frontend sử dụng JavaScript <code>fetch()</code> gọi API HTTPS cùng tên miền (chống CORS &amp; Mixed Content)</p>
+      <div class="info-bar">
+        <div><strong>Họ và tên:</strong> Trần Nhất Nam</div>
+        <div><strong>Mã SV:</strong> K235480106001</div>
+        <div><strong>Lớp:</strong> K59KMT</div>
+        <div><strong>Học phần:</strong> Lập trình Web</div>
+      </div>
+    </header>
+
+    <!-- Bộ lọc & Nút gọi API -->
+    <section class="card">
+      <div class="card-title">
+        <span>Bảng điều khiển truy vấn API (<code>GET /api/quylop</code>)</span>
+      </div>
+      <div class="controls">
+        <div class="field">
+          <label for="searchInput">Tìm theo Tên hoặc Mã SV</label>
+          <input type="text" id="searchInput" placeholder="VD: Nam, David, K235480..." />
+        </div>
+        <div class="field">
+          <label for="minMoneySelect">Lọc mức đóng tối thiểu</label>
+          <select id="minMoneySelect">
+            <option value="0">Tất cả mức đóng</option>
+            <option value="150000">Từ 150.000đ trở lên</option>
+            <option value="200000">Từ 200.000đ trở lên</option>
+            <option value="250000">Từ 250.000đ trở lên</option>
+          </select>
+        </div>
+        <div class="btn-group">
+          <button class="btn-primary" id="btnFetch">Gọi API &amp; Thống kê</button>
+          <button class="btn-secondary" id="btnReset">Đặt lại</button>
+        </div>
+      </div>
+      <div id="statusBar" class="status-bar"></div>
+    </section>
+
+    <!-- 4 Thẻ thống kê tự động từ thuật toán Node-RED -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span>Số sinh viên khớp bộ lọc</span>
+        <strong id="kpiCount">--</strong>
+      </div>
+      <div class="kpi-card">
+        <span>Tổng quỹ thu được</span>
+        <strong id="kpiTotal">--</strong>
+      </div>
+      <div class="kpi-card">
+        <span>Mức đóng trung bình</span>
+        <strong id="kpiAvg">--</strong>
+      </div>
+      <div class="kpi-card">
+        <span>Đóng góp cao nhất</span>
+        <strong id="kpiTop">--</strong>
+      </div>
+    </section>
+
+    <!-- Bảng hiển thị chi tiết -->
+    <section class="card">
+      <div class="card-title">
+        <span>Danh sách đóng góp (Sắp xếp giảm dần bởi Node-RED)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng</th>
+              <th>Họ và tên</th>
+              <th>Mã sinh viên</th>
+              <th>Số tiền đóng góp</th>
+              <th>Tỷ lệ so với mức cao nhất</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="5" style="text-align:center; color:#64748b; padding: 24px;">
+                Nhấn nút <strong>"Gọi API &amp; Thống kê"</strong> để tải dữ liệu từ máy chủ Node-RED...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details>
+        <summary>Xem dữ liệu JSON phản hồi thô từ API</summary>
+        <pre id="rawJson">Chưa có dữ liệu.</pre>
+      </details>
+
+      <a class="nav-back" href="https://web1.trannhatnam59kmt.id.vn">← Quay lại Website 1 (Hồ sơ sinh viên)</a>
+    </section>
+
+    <footer>
+      BTL_Web_TranNhatNam_K235480106001 • Endpoint: https://web2.trannhatnam59kmt.id.vn/api/quylop
+    </footer>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const minMoneySelect = document.getElementById('minMoneySelect');
+    const btnFetch = document.getElementById('btnFetch');
+    const btnReset = document.getElementById('btnReset');
+    const statusBar = document.getElementById('statusBar');
+    const tableBody = document.getElementById('tableBody');
+    const rawJson = document.getElementById('rawJson');
+
+    const formatVND = (amount) =>
+      new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+
+    function setStatus(type, text) {
+      statusBar.className = 'status-bar status-' + type;
+      statusBar.textContent = text;
+    }
+
+    async function loadQuyLop() {
+      const params = new URLSearchParams();
+      if (searchInput.value.trim()) params.append('search', searchInput.value.trim());
+      if (Number(minMoneySelect.value) > 0) params.append('min_money', minMoneySelect.value);
+
+      const url = '/api/quylop' + (params.toString() ? '?' + params.toString() : '');
+      setStatus('loading', 'Đang gửi yêu cầu tới ' + url + ' ...');
+
+      const t0 = performance.now();
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + res.statusText);
+        const data = await res.json();
+        const elapsed = Math.round(performance.now() - t0);
+
+        if (data.ok !== 1) throw new Error(data.msg || 'API trả về trạng thái lỗi');
+
+        // 1. Cập nhật 4 thẻ KPI
+        document.getElementById('kpiCount').textContent = data.meta.so_luong + ' SV';
+        document.getElementById('kpiTotal').textContent = formatVND(data.meta.tong_tien);
+        document.getElementById('kpiAvg').textContent = formatVND(data.meta.trung_binh);
+        document.getElementById('kpiTop').textContent = data.meta.top_dong_gop;
+
+        // 2. Vẽ bảng dữ liệu
+        if (!data.dssv || data.dssv.length === 0) {
+          tableBody.innerHTML =
+            '<tr><td colspan="5" style="text-align:center; color:#64748b; padding:20px;">Không tìm thấy sinh viên nào phù hợp bộ lọc.</td></tr>';
+        } else {
+          const maxMoney = data.dssv[0].money || 1;
+          tableBody.innerHTML = data.dssv.map((sv, idx) => {
+            const rank = idx + 1;
+            const rankClass = rank <= 3 ? 'rank-' + rank : '';
+            const pct = Math.round((sv.money / maxMoney) * 100);
+            return `
+              <tr>
+                <td><span class="rank-badge ${rankClass}">${rank}</span></td>
+                <td><strong>${sv.name}</strong></td>
+                <td><code>${sv.msv}</code></td>
+                <td class="money">${formatVND(sv.money)}</td>
+                <td>
+                  <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        // 3. Hiển thị JSON gốc & trạng thái thành công
+        rawJson.textContent = JSON.stringify(data, null, 2);
+        setStatus('success', `Thành công (ok: ${data.ok} - "${data.msg}") • Phản hồi từ Node-RED trong ${elapsed} ms • URL: ${url}`);
+      } catch (err) {
+        setStatus('error', 'Lỗi khi gọi API: ' + err.message);
+        tableBody.innerHTML =
+          '<tr><td colspan="5" style="text-align:center; color:#b91c1c; padding:20px;">Không thể tải dữ liệu từ API.</td></tr>';
+      }
+    }
+
+    btnFetch.addEventListener('click', loadQuyLop);
+    btnReset.addEventListener('click', () => {
+      searchInput.value = '';
+      minMoneySelect.value = '0';
+      loadQuyLop();
+    });
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') loadQuyLop();
+    });
+
+    // Tự động gọi API ngay khi vừa mở trang
+    window.addEventListener('DOMContentLoaded', loadQuyLop);
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web 1 - Hồ sơ sinh viên | Trần Nhất Nam</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 32px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(30, 58, 138, 0.2);
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 2rem; margin-bottom: 8px; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+      background: rgba(255,255,255,0.12);
+      padding: 16px;
+      border-radius: 10px;
+    }
+    .info-item span { display: block; font-size: 0.8rem; opacity: 0.85; }
+    .info-item strong { font-size: 1rem; }
+    .card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+    }
+    .card h2 { color: #1e3a8a; margin-bottom: 12px; font-size: 1.25rem; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .btn {
+      display: inline-block;
+      margin-top: 14px;
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .btn:hover { background: #1d4ed8; }
+    footer { text-align: center; color: #64748b; font-size: 0.9rem; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">WEBSITE 1 • MULTI-DOMAIN HOSTING (NGINX VIRTUAL HOST)</div>
+      <h1>Trần Nhất Nam</h1>
+      <p>Hệ thống triển khai hạ tầng Microservices bằng Docker Compose & Cloudflare Tunnel</p>
+      <div class="info-grid">
+        <div class="info-item"><span>Họ và tên</span><strong>Trần Nhất Nam</strong></div>
+        <div class="info-item"><span>Mã sinh viên</span><strong>K235480106001</strong></div>
+        <div class="info-item"><span>Lớp</span><strong>K59KMT</strong></div>
+        <div class="info-item"><span>Học phần</span><strong>Lập trình Web</strong></div>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Kiến trúc 05 dịch vụ Microservices (Bài tập 1)</h2>
+      <ul>
+        <li><strong>Nginx:</strong> Web Server vận hành đa tên miền (<code>web1</code> & <code>web2</code>) và Reverse Proxy cho API.</li>
+        <li><strong>Node-RED:</strong> Backend xây dựng RESTful API xử lý dữ liệu JSON.</li>
+        <li><strong>MariaDB:</strong> Hệ quản trị cơ sở dữ liệu quan hệ chạy trong mạng nội bộ Docker.</li>
+        <li><strong>phpMyAdmin:</strong> Giao diện web quản trị cơ sở dữ liệu MariaDB.</li>
+        <li><strong>Cloudflared:</strong> Đường hầm mã hóa public tên miền thật ra Internet an toàn với HTTPS.</li>
+      </ul>
+      <a class="btn" href="https://web2.trannhatnam59kmt.id.vn">Chuyển sang Website 2 (Ứng dụng API) →</a>
+    </section>
+
+    <footer>
+      BTL_Web_TranNhatNam_K235480106001 • Domain: web1.trannhatnam59kmt.id.vn
+    </footer>
+  </div>
+</body>
+</html>
