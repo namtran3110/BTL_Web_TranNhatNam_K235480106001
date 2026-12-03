@@ -1,11 +1,11 @@
-# BÀI TẬP LỚN HỌC PHẦN: LẬP TRÌNH WEB
+# BÀI TẬP LỚN HỌC PHẦN: PHÁT TRIỂN ỨNG DỤNG TRÊN NỀN WEB
 
 ## Thông tin sinh viên thực hiện
 
 - **Họ và tên:** Trần Nhất Nam
 - **Mã sinh viên:** K235480106001
 - **Lớp:** K59KMT
-- **Học phần:** Lập trình Web
+- **Học phần:** Phát triển ứng dụng trên nền web
 - **Thư mục dự án:** `BTL_Web_TranNhatNam_K235480106001`
 - **Kho lưu trữ GitHub (Public):** `https://github.com/namtran3110/BTL_Web_TranNhatNam_K235480106001`
 - **Các đường dẫn triển khai thực tế:**
